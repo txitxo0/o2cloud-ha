@@ -86,6 +86,12 @@ método al reautenticarse.
 - **URL no válida**: copia la dirección completa del mismo intento de acceso.
 - **Los sensores aparecen "unavailable"**: revisa los logs
   (Ajustes → Sistema → Registros) y comprueba la sesión.
+- **"Timeout while contacting DNS servers"**: comprueba que el dominio del
+  proveedor se resuelve desde el entorno de Home Assistant. No requiere volver
+  a iniciar sesión: Home Assistant reintenta la consulta de cuota automáticamente.
+- **`MED-1000` al subir una copia**: el proveedor rechazó la operación. Si se
+  repite, prueba a subir un archivo de prueba de tamaño similar desde la web
+  oficial. Conserva una copia local u otro destino hasta confirmar la subida.
 
 ---
 
@@ -202,6 +208,13 @@ installations continue to work and switch to OAuth when re-authenticated.
 - **Invalid URL**: copy the complete address from the same sign-in attempt.
 - **Sensors show "unavailable"**: check the logs
   (Settings → System → Logs) and verify the session.
+- **"Timeout while contacting DNS servers"**: check that the provider's domain
+  resolves from the Home Assistant environment. No sign-in is needed: Home
+  Assistant retries the quota request automatically.
+- **`MED-1000` when uploading a backup**: the provider rejected the operation.
+  If it happens again, try uploading a similarly sized test file from the
+  official website. Keep a local copy or another destination until the upload
+  is confirmed.
 
 ---
 

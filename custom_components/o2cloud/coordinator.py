@@ -8,7 +8,13 @@ from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryAuthFailed
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
-from .client import O2CloudAPIError, O2CloudAuthError, O2CloudClient
+from .client import (
+    O2CloudAPIError,
+    O2CloudAuthError,
+    O2CloudClient,
+    O2CloudConnectionError,
+    O2CloudTimeoutError,
+)
 from .const import COORDINATOR_UPDATE_INTERVAL, DOMAIN
 
 _LOGGER = logging.getLogger(__name__)
@@ -64,6 +70,9 @@ class O2CloudCoordinator(DataUpdateCoordinator):
             # ConfigEntryAuthFailed makes HA automatically start the
             # reauthentication flow to enter fresh credentials again.
             raise ConfigEntryAuthFailed(f"Authentication failed: {err}") from err
+
+        except (O2CloudConnectionError, O2CloudTimeoutError) as err:
+            raise UpdateFailed(str(err)) from err
 
         except O2CloudAPIError as err:
             _LOGGER.error("API error: %s", err)
